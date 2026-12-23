@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph personas["Personas"]
+        direccion["Dirección del estudio<br/>decide sobre avisos y borradores"]
+        equipo["Equipo del estudio<br/>proyectos, horas, actas"]
+        admin["Operador de la plataforma<br/>altas, conexiones, vigilancia"]
+    end
+
+    resols["<b>Plataforma RESOLS</b><br/>concilia, avisa, propone<br/>y deja rastro de cada cifra"]
+
+    subgraph fuentes["Fuentes, solo lectura"]
+        gestor["Gestor de proyectos<br/>(Wrike)"]
+        erp["ERP de facturación<br/>(Holded)"]
+        drive["Unidad documental<br/>(Drive)"]
+    end
+
+    subgraph servicios["Entradas y salidas"]
+        grab["Transcripciones<br/>de reuniones"]
+        llm["Proveedor de LLM<br/>por cliente, apagado por defecto"]
+        chat["Canal de avisos<br/>del estudio"]
+    end
+
+    direccion -->|"valida, aplaza o descarta"| resols
+    equipo -->|"consulta y completa"| resols
+    admin -->|"opera"| resols
+    resols -->|"GET"| gestor
+    resols -->|"GET"| erp
+    resols -->|"GET metadatos"| drive
+    grab -->|"las sube una persona"| resols
+    resols -->|"contexto mínimo"| llm
+    resols -->|"webhook"| chat
+
+    classDef sistema fill:#1f4e79,stroke:#7fb2e5,color:#ffffff
+    class resols sistema

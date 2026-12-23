@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant P as Persona
+    participant API as API
+    participant AD as Adaptador de IA
+    participant LLM as Proveedor de LLM
+    participant GL as Guard Layer (determinista)
+    participant BD as Base de datos
+
+    P->>API: Sube la transcripción de la reunión
+    API->>AD: Pide propuestas de acuerdos
+    AD->>AD: Comprueba: IA activa para el cliente, eval del cliente superada, presupuesto de tokens
+    alt Alguna comprobación falla
+        AD-->>API: Bloqueado, con motivo
+        API-->>P: La persona redacta a mano
+    else Todo en orden
+        AD->>LLM: Contexto mínimo (prompt versionado, transcripción, fecha)
+        LLM-->>AD: Salida
+        AD->>GL: Salida completa
+        GL->>GL: Esquema cerrado, evidencia literal en la transcripción, sin cifras ni datos personales
+        GL-->>AD: Propuestas válidas y descartes contados por motivo
+        AD->>BD: Registra la ejecución (ids, hashes, recuentos)
+        AD-->>API: Borradores
+        API-->>P: Borradores marcados como propuesta
+        P->>API: Valida, corrige o descarta cada uno
+        API->>BD: Solo lo validado pasa a ser acuerdo, con su autor y su instante
+    end

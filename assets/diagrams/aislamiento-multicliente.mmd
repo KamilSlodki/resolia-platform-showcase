@@ -1,0 +1,16 @@
+flowchart TB
+    REQ["Petición con sesión"] --> AUTH["Autenticación<br/>rutas cerradas por defecto"]
+    AUTH --> AUTHZ["Autorización en la capa de servicio<br/>rol, cliente, sociedad, proyecto"]
+    AUTHZ --> TX["Transacción con contexto del cliente<br/>fijado solo para esa transacción"]
+    TX --> RLS["PostgreSQL: seguridad por filas forzada<br/>el rol de la aplicación no puede saltársela"]
+    RLS --> FK["Claves foráneas y únicas con tenant_id<br/>una fila no puede apuntar a otro cliente"]
+
+    subgraph Config["Lo propio de cada cliente es configuración"]
+        MARCA["Marca y tema"]
+        ETAPAS["Etapas, umbrales, plantillas"]
+        SECR["Credenciales cifradas con clave externa"]
+    end
+    FK --> Config
+
+    GATE["Gate de literales<br/>ningún nombre de cliente en código, tablas ni rutas"] -.-> Config
+    DEMO["Tenant de demostración<br/>sus rutas devuelven 404 a cualquier otro cliente"] -.-> AUTHZ

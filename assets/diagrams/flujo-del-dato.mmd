@@ -1,0 +1,39 @@
+flowchart LR
+    subgraph Fuentes["Herramientas del estudio (solo lectura)"]
+        GP["Gestor de proyectos"]
+        ERP["ERP de facturación"]
+        DOC["Unidad documental"]
+    end
+
+    subgraph Entrada["Entrada"]
+        WH["Webhook firmado<br/>adelanta el dato"]
+        NOC["Conciliación nocturna<br/>es la que manda"]
+    end
+
+    subgraph Nucleo["Núcleo"]
+        COLA["Cola persistente<br/>idempotente, con reintentos"]
+        CAN["Modelo canónico<br/>código de proyecto como clave"]
+        DQ["Incidencias de calidad del dato"]
+        REG["Reglas de aviso<br/>cobro, facturación, fase, carga"]
+    end
+
+    subgraph Salida["Lo que ve la persona"]
+        FICHA["Ficha de métrica<br/>valor + fuente + corte + estado"]
+        CM["Cuadro de mando y cuadro del comité"]
+        AV["Avisos con su rastro"]
+    end
+
+    GP --> WH
+    ERP --> WH
+    GP --> NOC
+    ERP --> NOC
+    DOC --> NOC
+    WH --> COLA
+    NOC --> COLA
+    COLA --> CAN
+    COLA --> DQ
+    CAN --> REG
+    CAN --> FICHA
+    REG --> AV
+    FICHA --> CM
+    NOC -. "reconciliado: provisional pasa a definitivo" .-> FICHA

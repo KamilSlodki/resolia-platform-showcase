@@ -1,0 +1,25 @@
+flowchart TB
+    usuario["Persona del estudio"]
+
+    subgraph plataforma["Plataforma RESOLS"]
+        proxy["<b>Proxy con TLS</b> · Caddy<br/>única superficie pública"]
+        web["<b>Web</b> · Next.js, React, TypeScript<br/>pinta fichas de métrica, no calcula cifras"]
+        api["<b>API</b> · Python, FastAPI<br/>monolito modular"]
+        worker["<b>Worker</b> · Python<br/>conciliación nocturna, cola, avisos, IA"]
+        db[("<b>PostgreSQL + PostGIS</b><br/>RLS forzada, cola SKIP LOCKED, auditoría")]
+    end
+
+    fuentes["Herramientas del estudio<br/>gestor, ERP, unidad documental"]
+    llm["Proveedor de LLM<br/>por cliente"]
+
+    usuario -->|"HTTPS"| proxy
+    proxy -->|"HTTP interno"| web
+    web -->|"llamadas de servidor"| api
+    api -->|"rol sin BYPASSRLS"| db
+    worker -->|"reclama trabajos"| db
+    worker -->|"solo GET, con presupuesto"| fuentes
+    fuentes -->|"webhooks firmados"| api
+    worker -->|"adaptador único"| llm
+
+    classDef externo fill:#555555,stroke:#999999,color:#ffffff
+    class usuario,fuentes,llm externo
