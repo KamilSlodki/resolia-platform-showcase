@@ -1,6 +1,6 @@
-# Plataforma RESOLS: el producto
+# Plataforma ResolIA: el producto
 
-Producto de RESOLS para estudios de arquitectura e ingeniería. Arquitectura y desarrollo de software: SatData Solutions.
+Producto para estudios de arquitectura e ingeniería, desarrollado con un socio del sector. Arquitectura y desarrollo de software: SatData Solutions.
 
 ## Para quién es
 
@@ -58,7 +58,7 @@ La demostración es la propia plataforma con un cliente de demostración. No es 
 - Las rutas propias de la demo solo responden al cliente de demostración. Cualquier otro recibe un 404.
 - Se resiembra cada noche, de modo que cada visita empieza en el mismo estado.
 
-Dirección: [demo.resols.es](https://demo.resols.es). Acceso bajo petición.
+Acceso bajo petición.
 
 ## En desarrollo: el sistema al que se le habla
 

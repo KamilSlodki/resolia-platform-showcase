@@ -12,7 +12,7 @@ flowchart TB
         admin["Operador de la plataforma<br/>altas, conexiones, vigilancia"]
     end
 
-    resols["<b>Plataforma RESOLS</b><br/>concilia, avisa, propone<br/>y deja rastro de cada cifra"]
+    resolia["<b>Plataforma ResolIA</b><br/>concilia, avisa, propone<br/>y deja rastro de cada cifra"]
 
     subgraph fuentes["Fuentes, solo lectura"]
         gestor["Gestor de proyectos<br/>(Wrike)"]
@@ -26,18 +26,18 @@ flowchart TB
         chat["Canal de avisos<br/>del estudio"]
     end
 
-    direccion -->|"valida, aplaza o descarta"| resols
-    equipo -->|"consulta y completa"| resols
-    admin -->|"opera"| resols
-    resols -->|"GET"| gestor
-    resols -->|"GET"| erp
-    resols -->|"GET metadatos"| drive
-    grab -->|"las sube una persona"| resols
-    resols -->|"contexto mínimo"| llm
-    resols -->|"webhook"| chat
+    direccion -->|"valida, aplaza o descarta"| resolia
+    equipo -->|"consulta y completa"| resolia
+    admin -->|"opera"| resolia
+    resolia -->|"GET"| gestor
+    resolia -->|"GET"| erp
+    resolia -->|"GET metadatos"| drive
+    grab -->|"las sube una persona"| resolia
+    resolia -->|"contexto mínimo"| llm
+    resolia -->|"webhook"| chat
 
     classDef sistema fill:#1f4e79,stroke:#7fb2e5,color:#ffffff
-    class resols sistema
+    class resolia sistema
 ```
 
 ## C4 nivel 2: contenedores
@@ -46,7 +46,7 @@ flowchart TB
 flowchart TB
     usuario["Persona del estudio"]
 
-    subgraph plataforma["Plataforma RESOLS"]
+    subgraph plataforma["Plataforma ResolIA"]
         proxy["<b>Proxy con TLS</b> · Caddy<br/>única superficie pública"]
         web["<b>Web</b> · Next.js, React, TypeScript<br/>pinta fichas de métrica, no calcula cifras"]
         api["<b>API</b> · Python, FastAPI<br/>monolito modular"]

@@ -1,8 +1,8 @@
-# Plataforma RESOLS
+# Plataforma ResolIA
 
 **Sistema multicliente de inteligencia operativa para estudios de arquitectura e ingeniería: conectores de solo lectura sobre el gestor de proyectos y el ERP del estudio, conciliación nocturna con cola idempotente, aislamiento por cliente forzado en la base de datos, una ficha única por cifra (fuente, fecha de corte y estado) y una IA que solo propone borradores que valida una persona.**
 
-Producto de [RESOLS](https://www.resols.es/). Arquitectura y desarrollo de software: [Kamil Slodki](https://www.linkedin.com/in/kamil-adrian-slodki/), SatData Solutions · Valencia, España.
+Producto desarrollado con un socio del sector. Arquitectura y desarrollo de software: [Kamil Slodki](https://www.linkedin.com/in/kamil-adrian-slodki/), SatData Solutions · Valencia, España.
 
 [![Estado](https://img.shields.io/badge/estado-demo%20desplegada%20%C2%B7%20acceso%20bajo%20petici%C3%B3n-blue.svg)](#estado)
 [![Role](https://img.shields.io/badge/role-Forward%20Deployed%20AI%20Engineer-blueviolet.svg)](#contacto)
@@ -18,7 +18,7 @@ Cifras contadas el 23/12/2026, redondeadas a la baja. Comando y fecha de corte d
 
 ![Cuadro de mando de la demo: seis cifras, cada una con el sistema del que sale](assets/screenshots/01-cuadro-de-mando.png)
 
-> **Qué es esto.** El código es privado. Este repositorio enseña el comportamiento, la arquitectura y las decisiones. Todas las capturas son del cliente de demostración de la plataforma: proyectos, personas, sociedades e importes son inventados. La pantalla marca como simulados el Centro de operaciones y el canal de mensajería; el resto no lleva marca, por eso se avisa aquí.
+> **Qué es esto.** El código es privado. Este repositorio enseña el comportamiento, la arquitectura y las decisiones. Todas las capturas son del cliente de demostración de la plataforma: proyectos, personas, sociedades e importes son inventados. La pantalla marca como simulados el Centro de operaciones y el canal de mensajería; el resto no lleva marca, por eso se avisa aquí. El nombre del producto se ha actualizado a ResolIA en las imágenes.
 >
 > **Para clientes B2B** — un sistema que se instala encima de las herramientas que el estudio ya usa, sin escribir en ellas, y que deja cada cifra con su origen a la vista.
 >
@@ -30,8 +30,7 @@ Cifras contadas el 23/12/2026, redondeadas a la baja. Comando y fecha de corte d
 
 | | |
 |---|---|
-| **Demo** | Desplegada en [demo.resols.es](https://demo.resols.es). Acceso bajo petición: la dirección redirige a la pantalla de entrada (comprobado el 23/12/2026) |
-| **Web del producto** | [www.resols.es](https://www.resols.es/) (responde, comprobado el 23/12/2026) |
+| **Demo** | Desplegada, con acceso bajo petición (comprobado el 23/12/2026) |
 | **Clientes** | No hay ningún cliente en producción ni con datos reales |
 | **Datos** | Solo el cliente de demostración, con datos ficticios escritos a mano |
 | **Código** | Repositorio privado. Rama de integración con CI; la demo publicada sale de una rama propia |
@@ -265,8 +264,8 @@ Sistema documental y cómo se proyecta en este repositorio: [docs/documentation-
 Kamil Slodki · SatData Solutions · Valencia, España
 [solutions.satdata@gmail.com](mailto:solutions.satdata@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kamil-adrian-slodki/) · [Más trabajos](https://github.com/KamilSlodki/satdata-portfolio)
 
-Para contratar la plataforma: [www.resols.es](https://www.resols.es/). RESOLS es la marca que la comercializa.
+Para ver la demo o contratar la plataforma, escribe a ese correo.
 
 ---
 
-<sub>© 2026 SatData Solutions. Todos los derechos reservados. RESOLS es una marca de su titular. Última actualización: 23 de diciembre de 2026.</sub>
+<sub>© 2026 SatData Solutions. Todos los derechos reservados. Última actualización: 23 de diciembre de 2026.</sub>
